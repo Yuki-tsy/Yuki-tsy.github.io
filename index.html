@@ -5,46 +5,102 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yuki | Outdoor Photography</title>
     <style>
+        /* 引入优雅的衬线体系统字体 */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
         body {
-            margin: 0; padding: 0; background-color: #ffffff; color: #111111;
-            font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            margin: 0; padding: 0; 
+            /* 黑灰渐变背景 */
+            background: linear-gradient(135deg, #121212 0%, #000000 100%);
+            background-attachment: fixed;
+            color: #e0e0e0;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
+
+        /* 顶部区域 */
         header {
-            max-width: 1000px; margin: 0 auto; padding: 80px 20px 40px; border-bottom: 4px solid #111111;
+            max-width: 1200px; margin: 0 auto; padding: 100px 20px 60px; text-align: center;
         }
         h1 {
-            font-size: 4.5em; font-weight: 700; letter-spacing: -2px; margin: 0; color: #000000; text-transform: uppercase;
+            /* 使用类 America.gov 的衬线体 */
+            font-family: 'Playfair Display', "Times New Roman", serif;
+            font-size: 6em; 
+            font-weight: 400; /* 细字重，更优雅 */
+            letter-spacing: 0px; 
+            margin: 0; 
+            color: #ffffff; 
         }
         p.subtitle {
-            font-size: 1.2em; font-weight: 400; color: #555555; margin-top: 15px; letter-spacing: 1px;
+            font-size: 0.9em; font-weight: 300; color: #888; margin-top: 20px; letter-spacing: 6px; text-transform: uppercase;
         }
+
+        /* 时间轴区块 */
         .timeline-section {
-            max-width: 1000px; margin: 60px auto; padding: 0 20px;
+            max-width: 1200px; margin: 40px auto 120px; padding: 0 40px;
         }
         .date-title {
-            font-size: 1.5em; font-weight: 700; border-left: 6px solid #111; padding-left: 15px; margin-bottom: 30px; letter-spacing: 1px;
+            font-family: 'Playfair Display', "Times New Roman", serif;
+            font-size: 1.8em; font-weight: 400; font-style: italic;
+            border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 60px; letter-spacing: 1px; color: #ccc; text-align: center;
         }
+
+        /* --- 图片错位分布核心（瀑布流排版） --- */
         .gallery {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 40px 20px;
+            display: grid;
+            /* 建立多列，自动适应屏幕 */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 60px 30px; /* 上下间距大，左右间距小 */
+            align-items: center;
         }
-        .photo-card { margin: 0; padding: 0; }
+
+        .photo-card { margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; }
+
+        /* 基础图片样式 */
         .photo-card img {
-            width: 100%; height: 500px; object-fit: cover; display: block; transition: opacity 0.4s ease; cursor: pointer;
+            width: 100%; height: auto; object-fit: cover; display: block; 
+            filter: grayscale(20%) contrast(1.1); /* 降一点点饱和度，增加对比度，契合暗黑风 */
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+            cursor: crosshair;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
         }
-        .photo-card img:hover { opacity: 0.85; }
+
+        .photo-card img:hover { 
+            filter: grayscale(0%) contrast(1); 
+            transform: scale(1.03) translateY(-5px); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+        }
+
+        /* 制造错位：偶数图片往下掉，奇数图片往上提，并打乱大小 */
+        .photo-card:nth-child(even) { margin-top: 80px; }
+        .photo-card:nth-child(odd) { margin-bottom: 40px; }
+        
+        /* 随机让部分图片变大/变小，形成视觉错落 */
+        .photo-card:nth-child(3n) { transform: scale(0.85); }
+        .photo-card:nth-child(4n) { transform: scale(1.05); }
+
+        /* 图片下方的地点文字（居中，衬线体，无图标） */
         .photo-caption {
-            margin-top: 12px; font-size: 0.95em; color: #333333; display: flex; justify-content: space-between; border-top: 1px solid #eeeeee; padding-top: 8px;
+            margin-top: 20px; text-align: center;
         }
-        .location { font-weight: 700; color: #111; }
-        .camera-info { color: #888; font-size: 0.9em; }
+        .location { 
+            font-family: 'Playfair Display', "Times New Roman", serif;
+            font-size: 1.1em; font-weight: 400; color: #d4d4d4; letter-spacing: 1px;
+        }
+
         footer {
-            text-align: center; padding: 60px; color: #999; font-size: 0.9em; border-top: 1px solid #eee; margin-top: 80px;
+            text-align: center; padding: 80px; color: #555; font-size: 0.9em; letter-spacing: 2px;
         }
+
+        /* 手机端适配 */
         @media (max-width: 768px) {
-            h1 { font-size: 3em; }
-            .gallery { grid-template-columns: 1fr; gap: 30px; }
-            .photo-card img { height: 350px; }
+            h1 { font-size: 4em; }
+            .gallery { grid-template-columns: 1fr; gap: 40px; }
+            /* 手机端取消错位偏移，统一整齐排列 */
+            .photo-card:nth-child(even) { margin-top: 0; }
+            .photo-card:nth-child(odd) { margin-bottom: 0; }
+            .photo-card:nth-child(3n) { transform: scale(1); }
+            .photo-card:nth-child(4n) { transform: scale(1); }
         }
     </style>
 </head>
@@ -52,152 +108,98 @@
 
     <header>
         <h1>Yuki</h1>
-        <p class="subtitle">OUTDOOR PHOTOGRAPHY JOURNAL</p>
+        <p class="subtitle">Visual Journal</p>
     </header>
 
-    <!-- 第一组：川藏线 -->
+    <!-- 第一部分：风的故事-->
     <div class="timeline-section">
-        <div class="date-title">2023.10.01 - 10.15 / 川西与西藏</div>
+        <div class="date-title">Tibet & Western Sichuan</div>
         <div class="gallery">
             <figure class="photo-card">
-                <img src="1.jpg" alt="西藏">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 西藏 · 库拉岗日</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="1.jpg" alt="Kula Kangri">
+                <figcaption class="photo-caption"><span class="location">Kula Kangri, Tibet</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="2.jpg" alt="布达拉宫">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 拉萨 · 布达拉宫</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="2.jpg" alt="Potala Palace">
+                <figcaption class="photo-caption"><span class="location">Potala Palace, Lhasa</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="3.jpg" alt="八廓街">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 拉萨 · 八廓街</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="3.jpg" alt="Barkhor Street">
+                <figcaption class="photo-caption"><span class="location">Barkhor Street, Lhasa</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="4.jpg" alt="冕宁县">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 冕宁县</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="4.jpg" alt="Mianning">
+                <figcaption class="photo-caption"><span class="location">Mianning, Sichuan</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="5.jpg" alt="理塘">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 理塘</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="5.jpg" alt="Litang">
+                <figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="6.jpg" alt="丹巴">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 丹巴莫斯卡村</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="6.jpg" alt="Danba">
+                <figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="7.jpg" alt="丹巴">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 丹巴莫斯卡村</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="7.jpg" alt="Danba">
+                <figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="8.jpg" alt="理塘">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 理塘</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="8.jpg" alt="Litang">
+                <figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="9.jpg" alt="墨石公园">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 墨石公园</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="9.jpg" alt="Moshi Park">
+                <figcaption class="photo-caption"><span class="location">Moshi Park, Sichuan</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="10.jpg" alt="阿坝">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 阿坝</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="10.jpg" alt="Aba">
+                <figcaption class="photo-caption"><span class="location">Aba, Sichuan</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="11.jpg" alt="四姑娘山">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 四川 · 四姑娘山</span>
-                    <span class="camera-info">50mm</span>
-                </figcaption>
+                <img src="11.jpg" alt="Siguniang">
+                <figcaption class="photo-caption"><span class="location">Mount Siguniang</span></figcaption>
             </figure>
         </div>
     </div>
 
-    <!-- 第二组：越南 -->
+    <!-- 第二部分：海在哪里 -->
     <div class="timeline-section">
-        <div class="date-title">2023.12.20 - 12.25 / 越南行记</div>
+        <div class="date-title">Vietnam</div>
         <div class="gallery">
             <figure class="photo-card">
-                <img src="12.jpg" alt="河内">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 越南 · 河内</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="12.jpg" alt="Hanoi">
+                <figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="13.jpg" alt="河内">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 越南 · 河内</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="13.jpg" alt="Hanoi">
+                <figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="14.jpg" alt="河内">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 越南 · 河内</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="14.jpg" alt="Hanoi">
+                <figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="15.jpg" alt="河内">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 越南 · 河内</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="15.jpg" alt="Hanoi">
+                <figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption>
             </figure>
         </div>
     </div>
 
-    <!-- 第三组：国内城市 -->
+    <!-- 第三部分：爱情是流动的-->
     <div class="timeline-section">
-        <div class="date-title">2024.03.01 - 03.10 / 城市漫步</div>
+        <div class="date-title">City Walks</div>
         <div class="gallery">
             <figure class="photo-card">
-                <img src="16.jpg" alt="北京">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 北京</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="16.jpg" alt="Beijing">
+                <figcaption class="photo-caption"><span class="location">Beijing, China</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="17.jpg" alt="秦皇岛">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 河北 · 秦皇岛</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="17.jpg" alt="Qinhuangdao">
+                <figcaption class="photo-caption"><span class="location">Qinhuangdao</span></figcaption>
             </figure>
             <figure class="photo-card">
-                <img src="18.jpg" alt="南京">
-                <figcaption class="photo-caption">
-                    <span class="location">📍 江苏 · 南京玄武湖</span>
-                    <span class="camera-info">35mm</span>
-                </figcaption>
+                <img src="18.jpg" alt="Nanjing">
+                <figcaption class="photo-caption"><span class="location">Xuanwu Lake, Nanjing</span></figcaption>
             </figure>
         </div>
     </div>
