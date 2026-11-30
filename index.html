@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuki | 胶片故事集</title>
+    <style>
+        /* 基础黑白极简风格设置 */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- 新增：开场胶卷展开加载动画 --- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+        .film-strip {
+            width: 0;
+            height: 150px;
+            background-color: #1a1a1a;
+            border-top: 20px dashed #050505; /* 模拟齿孔 */
+            border-bottom: 20px dashed #050505;
+            position: relative;
+            animation: unroll 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        .film-strip::after {
+            content: 'KODAK 400';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #eeb111; /* 柯达黄 */
+            font-weight: bold;
+            font-size: 40px;
+            letter-spacing: 5px;
+            opacity: 0;
+            animation: fadeIn 0.5s 1s forwards;
+        }
+        @keyframes unroll {
+            0% { width: 0; }
+            100% { width: 80%; max-width: 800px; }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* 网站头部 */
+        header {
+            text-align: center;
+            padding: 120px 20px 60px;
+            opacity: 0;
+            animation: fadeUp 1s 2s forwards;
+        }
+        h1 {
+            font-size: 2.5em;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+        }
+        p.subtitle {
+            color: #888888;
+            font-size: 0.9em;
+            letter-spacing: 2px;
+        }
+
+        /* 主体内容 */
+        #content {
+            opacity: 0;
+            animation: fadeUp 1s 2.2s forwards;
+        }
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 故事分类区块 */
+        .story-section {
+            max-width: 1200px;
+            margin: 0 auto 120px;
+            padding: 0 20px;
+        }
+
+        .story-title {
+            font-size: 1.2em;
+            font-weight: 400;
+            letter-spacing: 4px;
+            color: #e0e0e0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* --- 升级：胶卷相框网格 --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* 模拟胶卷照片框 */
+        .film-frame {
+            background-color: #111;
+            padding: 15px 0; /* 上下留出齿孔的空间 */
+            position: relative;
+            border-left: 2px solid #333;
+            border-right: 2px solid #333;
+            transition: transform 0.4s ease;
+        }
+        
+        /* 齿孔效果 */
+        .film-frame::before, .film-frame::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background-image: radial-gradient(circle, #0a0a0a 40%, transparent 45%);
+            background-size: 20px 20px;
+            background-position: center;
+            background-repeat: repeat-x;
+        }
+        .film-frame::before { top: 0; }
+        .film-frame::after { bottom: 0; }
+
+        .film-frame img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1); /* 默认黑白并加强对比度 */
+            transition: all 0.4s ease;
+            cursor: crosshair;
+            display: block;
+        }
+
+        .film-frame:hover {
+            transform: translateY(-5px);
+        }
+        .film-frame:hover img {
+            filter: grayscale(0%); /* 悬停恢复彩色 */
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: #555;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 胶卷加载动画 -->
+    <div id="loader">
+        <div class="film-strip"></div>
+    </div>
+
+    <header>
+        <h1>Yuki-tsy</h1>
+        <p class="subtitle">35mm FILM STORIES</p>
+    </header>
+
+    <div id="content">
+        <!-- 第一个故事分类 -->
+        <div class="story-section">
+            <div class="story-title">01 / 城市边缘</div>
+            <div class="gallery">
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=1" alt="城市1"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=2" alt="城市2"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=3" alt="城市3"></div>
+            </div>
+        </div>
+
+        <!-- 第二个故事分类 -->
+        <div class="story-section">
+            <div class="story-title">02 / 孤独的人</div>
+            <div class="gallery">
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=4" alt="人像1"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=5" alt="人像2"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=6" alt="人像3"></div>
+            </div>
+        </div>
+
+        <!-- 第三个故事分类 -->
+        <div class="story-section">
+            <div class="story-title">03 / 自然的呼吸</div>
+            <div class="gallery">
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=7" alt="风景1"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=8" alt="风景2"></div>
+                <div class="film-frame"><img src="https://picsum.photos/600/800?grayscale&random=9" alt="风景3"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Yuki-tsy. SHOT ON FILM.
+    </footer>
+
+    <!-- 加载完成后移除动画 -->
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1000);
+            }, 2000); // 动画持续 2 秒
+        });
+    </script>
+</body>
+</html>
