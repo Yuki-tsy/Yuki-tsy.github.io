@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yuki·Tang | Photography</title>
-    <!-- 引入优雅的衬线体 -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         body, html {
@@ -22,14 +21,12 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            /* 替换背景图：确保你上传了一张叫 hero.jpg 的图片 */
             background-image: url('hero.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
         }
 
-        /* 暗色遮罩 */
         .hero-section::before {
             content: "";
             position: absolute;
@@ -63,6 +60,8 @@
             color: #ddd; cursor: pointer; transition: color 0.3s; text-transform: uppercase;
         }
         .nav-links span:hover { color: #fff; }
+        
+        /* 右上角的按钮（改成了留言） */
         .btn-contact {
             background-color: rgba(0,0,0,0.5);
             border: 1px solid rgba(255,255,255,0.3);
@@ -72,7 +71,7 @@
 
         /* 首屏居中文字 */
         .hero-content {
-            position: relative; z-index: 10; text-align: center;
+            position: relative; z-index: 10; text-align: center; display: flex; flex-direction: column; align-items: center;
         }
         .hero-content .subtitle {
             font-size: 0.9em; letter-spacing: 8px; color: #ccc; margin-bottom: 20px; text-transform: uppercase;
@@ -80,8 +79,9 @@
         .hero-content h1 {
             font-family: 'Playfair Display', serif; font-size: 7em; font-weight: 400; margin: 0; letter-spacing: 2px; text-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        .hero-content .tags { margin-top: 25px; font-size: 0.9em; letter-spacing: 4px; color: #ddd; }
-        .hero-content .desc { margin-top: 15px; font-size: 0.8em; letter-spacing: 2px; color: #aaa; }
+        /* 新加的 2001 和 几张照片而已 */
+        .hero-content .tags { margin-top: 30px; font-size: 1.1em; letter-spacing: 6px; color: #eee; }
+        .hero-content .desc { margin-top: 15px; font-size: 0.9em; letter-spacing: 3px; color: #aaa; }
 
         /* 鼠标滚动提示 */
         .scroll-indicator {
@@ -101,7 +101,7 @@
         .gallery-container {
             background-color: #050505; 
             padding: 100px 40px;
-            max-width: 1400px; /* 限制最大宽度，让排版更紧凑 */
+            max-width: 1400px; 
             margin: 0 auto;
         }
         .gallery-header { text-align: center; margin-bottom: 80px; }
@@ -109,11 +109,11 @@
             font-family: "Songti SC", "SimSun", serif; font-size: 1.2em; color: #888; letter-spacing: 5px;
         }
 
-        /* --- 核心修复：固定两列网格 --- */
+        /* 强制两列网格 */
         .gallery {
             display: grid;
-            grid-template-columns: repeat(2, 1fr); /* 强制两列 */
-            gap: 120px 60px; /* 上下间距 120px，左右 60px */
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 120px 60px; 
             align-items: start;
         }
 
@@ -124,7 +124,7 @@
             filter: grayscale(10%) contrast(1.1); 
             transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
             cursor: crosshair;
-            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.08); /* 浅灰/白色阴影 */
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.08);
         }
 
         .photo-card img:hover { 
@@ -133,16 +133,9 @@
             box-shadow: 0 20px 45px rgba(255, 255, 255, 0.15);
         }
 
-        /* --- 左右错位排版 --- */
-        /* 奇数图片（第1, 3, 5张...）靠左，稍微缩一点或者留白 */
-        .photo-card:nth-child(odd) { 
-            margin-right: 10%; /* 右侧留出空白，让重心偏左 */
-        }
-        /* 偶数图片（第2, 4, 6张...）靠右，往下掉产生错位 */
-        .photo-card:nth-child(even) { 
-            margin-left: 10%; /* 左侧留出空白，让重心偏右 */
-            margin-top: 100px; /* 往下掉的高度 */
-        }
+        /* 左右错位排版 */
+        .photo-card:nth-child(odd) { margin-right: 10%; }
+        .photo-card:nth-child(even) { margin-left: 10%; margin-top: 100px; }
 
         .photo-caption { margin-top: 20px; text-align: center; }
         .location { 
@@ -155,7 +148,6 @@
             .navbar { top: 20px; left: 20px; right: 20px; }
             .nav-links { display: none; }
             .gallery-container { padding: 60px 20px; }
-            /* 手机端变为单列，取消错位 */
             .gallery { grid-template-columns: 1fr; gap: 50px; }
             .photo-card:nth-child(odd) { margin-right: 0; }
             .photo-card:nth-child(even) { margin-left: 0; margin-top: 0; }
@@ -168,12 +160,10 @@
     <div class="hero-section">
         <div class="navbar">
             <div class="nav-logo">Yuki·Tang</div>
-            <div class="nav-links">
-                <span>Home</span>
-                <span>Works</span>
-                <span>About</span>
-            </div>
-            <div class="btn-contact"></div>
+            <!-- 中间不需要多余的导航，直接留空 -->
+            <div class="nav-links"></div>
+            <!-- 预约拍摄改成了留言 -->
+            <div class="btn-contact">留言</div>
         </div>
 
         <div class="hero-content">
@@ -183,16 +173,17 @@
             <div class="desc">几张照片而已</div>
         </div>
 
+        <!-- 底部保留 SCROLL 和线条，去掉了多余文字 -->
         <div class="scroll-indicator">
             SCROLL
-            <div class="line">留言</div>
+            <div class="line"></div>
         </div>
     </div>
 
     <!-- 下半部分画廊 -->
     <div class="gallery-container">
         <div class="gallery-header">
-            <p>清晰不是摄影的本质 — 森山大道</p>
+            <p>清晰不是摄影的本质 —— 森山大道</p>
         </div>
 
         <!-- 作品分类1 -->
@@ -226,7 +217,7 @@
             <figure class="photo-card"><img src="16.jpg" alt="Beijing"><figcaption class="photo-caption"><span class="location">Beijing, China</span></figcaption></figure>
             <figure class="photo-card"><img src="17.jpg" alt="Qinhuangdao"><figcaption class="photo-caption"><span class="location">Qinhuangdao</span></figcaption></figure>
             <figure class="photo-card"><img src="18.jpg" alt="Nanjing"><figcaption class="photo-caption"><span class="location">Xuanwu Lake, Nanjing</span></figcaption></figure>
-        </div>
+</div>
     </div>
 
 </body>
