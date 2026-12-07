@@ -35,7 +35,6 @@
             z-index: 1;
         }
 
-        /* 顶部导航栏 */
         .navbar {
             position: absolute;
             top: 40px; left: 50px; right: 50px;
@@ -51,17 +50,6 @@
             font-size: 1.5em;
             font-style: italic;
         }
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            align-items: center;
-        }
-        .nav-links span {
-            color: #ddd; cursor: pointer; transition: color 0.3s; text-transform: uppercase;
-        }
-        .nav-links span:hover { color: #fff; }
-        
-        /* 右上角的按钮（改成了留言） */
         .btn-contact {
             background-color: rgba(0,0,0,0.5);
             border: 1px solid rgba(255,255,255,0.3);
@@ -69,7 +57,6 @@
         }
         .btn-contact:hover { background: #fff; color: #000; }
 
-        /* 首屏居中文字 */
         .hero-content {
             position: relative; z-index: 10; text-align: center; display: flex; flex-direction: column; align-items: center;
         }
@@ -79,11 +66,9 @@
         .hero-content h1 {
             font-family: 'Playfair Display', serif; font-size: 7em; font-weight: 400; margin: 0; letter-spacing: 2px; text-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
-        /* 新加的 2001 和 几张照片而已 */
         .hero-content .tags { margin-top: 30px; font-size: 1.1em; letter-spacing: 6px; color: #eee; }
         .hero-content .desc { margin-top: 15px; font-size: 0.9em; letter-spacing: 3px; color: #aaa; }
 
-        /* 鼠标滚动提示 */
         .scroll-indicator {
             position: absolute; bottom: 40px; z-index: 10; display: flex; flex-direction: column; align-items: center; font-size: 0.7em; letter-spacing: 3px; color: #ccc;
         }
@@ -97,60 +82,91 @@
             100% { transform: scaleY(0); transform-origin: bottom; }
         }
 
-        /* ================= 下半部分画廊区域 ================= */
+        /* ================= 下半部分画册区域 ================= */
         .gallery-container {
             background-color: #050505; 
             padding: 100px 40px;
-            max-width: 1400px; 
+            max-width: 1300px; 
             margin: 0 auto;
         }
-        .gallery-header { text-align: center; margin-bottom: 80px; }
+        .gallery-header { text-align: center; margin-bottom: 120px; }
         .gallery-header p {
             font-family: "Songti SC", "SimSun", serif; font-size: 1.2em; color: #888; letter-spacing: 5px;
         }
 
-        /* 强制两列网格 */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 120px 60px; 
-            align-items: start;
+        .section-title {
+            font-family: 'Songti SC', serif; 
+            text-align: center; 
+            font-size: 2em; 
+            margin: 150px 0 80px; 
+            letter-spacing: 5px;
+            color: #fff;
         }
 
-        .photo-card { margin: 0; padding: 0; display: flex; flex-direction: column; width: 100%; }
-
-        .photo-card img {
-            width: 100%; height: auto; object-fit: cover; display: block; 
-            filter: grayscale(10%) contrast(1.1); 
-            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
-            cursor: crosshair;
-            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.08);
+        /* 每一行图片的容器 */
+        .photo-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 150px;
         }
 
-        .photo-card img:hover { 
-            filter: grayscale(0%) contrast(1); 
-            transform: scale(1.02) translateY(-5px); 
+        /* 文字区域 */
+        .photo-text {
+            width: 35%; 
+            padding: 0 40px;
+        }
+        .photo-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 400;
+            margin: 0 0 15px 0;
+            color: #fff;
+        }
+        .photo-text p {
+            font-family: "Songti SC", "SimSun", serif;
+            color: #888;
+            font-size: 1em;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        /* 图片区域 */
+        .photo-image {
+            width: 60%; 
+        }
+        .photo-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(10%) contrast(1.1);
+            transition: all 0.6s ease;
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.05);
+        }
+        .photo-image img:hover {
+            filter: grayscale(0%) contrast(1);
+            transform: scale(1.02);
             box-shadow: 0 20px 45px rgba(255, 255, 255, 0.15);
         }
 
-        /* 左右错位排版 */
-        .photo-card:nth-child(odd) { margin-right: 10%; }
-        .photo-card:nth-child(even) { margin-left: 10%; margin-top: 100px; }
-
-        .photo-caption { margin-top: 20px; text-align: center; }
-        .location { 
-            font-family: 'Playfair Display', serif; font-size: 1.1em; color: #d4d4d4; letter-spacing: 1px;
+        /* --- 左右交替魔法 --- */
+        .photo-row:nth-child(even) {
+            flex-direction: row-reverse;
         }
 
         /* 移动端适配 */
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .hero-content h1 { font-size: 4em; }
             .navbar { top: 20px; left: 20px; right: 20px; }
-            .nav-links { display: none; }
-            .gallery-container { padding: 60px 20px; }
-            .gallery { grid-template-columns: 1fr; gap: 50px; }
-            .photo-card:nth-child(odd) { margin-right: 0; }
-            .photo-card:nth-child(even) { margin-left: 0; margin-top: 0; }
+            .photo-row {
+                flex-direction: column !important;
+                margin-bottom: 80px;
+            }
+            .photo-text, .photo-image {
+                width: 100%;
+                padding: 0;
+            }
+            .photo-text { margin-bottom: 20px; text-align: center; }
         }
     </style>
 </head>
@@ -160,9 +176,6 @@
     <div class="hero-section">
         <div class="navbar">
             <div class="nav-logo">Yuki·Tang</div>
-            <!-- 中间不需要多余的导航，直接留空 -->
-            <div class="nav-links"></div>
-            <!-- 预约拍摄改成了留言 -->
             <div class="btn-contact">留言</div>
         </div>
 
@@ -173,7 +186,6 @@
             <div class="desc">几张照片而已</div>
         </div>
 
-        <!-- 底部保留 SCROLL 和线条，去掉了多余文字 -->
         <div class="scroll-indicator">
             SCROLL
             <div class="line"></div>
@@ -183,41 +195,93 @@
     <!-- 下半部分画廊 -->
     <div class="gallery-container">
         <div class="gallery-header">
-            <p>清晰不是摄影的本质 —— 森山大道</p>
+            <p>清晰不是摄影的本质 —森山大道</p>
         </div>
 
-        <!-- 作品分类1 -->
-        <div style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin-bottom:80px; letter-spacing:5px;">风吹向更高的山</div>
-        <div class="gallery">
-            <figure class="photo-card"><img src="1.jpg" alt="Kula Kangri"><figcaption class="photo-caption"><span class="location">Kula Kangri, Tibet</span></figcaption></figure>
-            <figure class="photo-card"><img src="2.jpg" alt="Potala Palace"><figcaption class="photo-caption"><span class="location">Potala Palace, Lhasa</span></figcaption></figure>
-            <figure class="photo-card"><img src="3.jpg" alt="Barkhor Street"><figcaption class="photo-caption"><span class="location">Barkhor Street, Lhasa</span></figcaption></figure>
-            <figure class="photo-card"><img src="4.jpg" alt="Mianning"><figcaption class="photo-caption"><span class="location">Mianning, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="5.jpg" alt="Litang"><figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="6.jpg" alt="Danba"><figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption></figure>
-            <figure class="photo-card"><img src="7.jpg" alt="Danba"><figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption></figure>
-            <figure class="photo-card"><img src="8.jpg" alt="Litang"><figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="9.jpg" alt="Moshi Park"><figcaption class="photo-caption"><span class="location">Moshi Park, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="10.jpg" alt="Aba"><figcaption class="photo-caption"><span class="location">Aba, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="11.jpg" alt="Siguniang"><figcaption class="photo-caption"><span class="location">Mount Siguniang</span></figcaption></figure>
+        <!-- 第一组分类 -->
+        <div class="section-title">风吹向更高的山</div>
+
+        <div class="photo-row">
+            <div class="photo-text"><h3>Kula Kangri</h3><p>西藏 · 库拉岗日</p></div>
+            <div class="photo-image"><img src="1.jpg" alt="库拉岗日"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Potala Palace</h3><p>拉萨 · 布达拉宫</p></div>
+            <div class="photo-image"><img src="2.jpg" alt="布达拉宫"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Barkhor Street</h3><p>拉萨 · 八廓街</p></div>
+            <div class="photo-image"><img src="3.jpg" alt="八廓街"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Mianning</h3><p>四川 · 冕宁县</p></div>
+            <div class="photo-image"><img src="4.jpg" alt="冕宁县"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Litang</h3><p>四川 · 理塘</p></div>
+            <div class="photo-image"><img src="5.jpg" alt="理塘"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Mosika</h3><p>四川 · 丹巴莫斯卡村</p></div>
+            <div class="photo-image"><img src="6.jpg" alt="丹巴莫斯卡"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Mosika</h3><p>四川 · 丹巴莫斯卡村</p></div>
+            <div class="photo-image"><img src="7.jpg" alt="丹巴莫斯卡"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Litang</h3><p>四川 · 理塘</p></div>
+            <div class="photo-image"><img src="8.jpg" alt="理塘"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Moshi Park</h3><p>四川 · 墨石公园</p></div>
+            <div class="photo-image"><img src="9.jpg" alt="墨石公园"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Aba</h3><p>四川 · 阿坝</p></div>
+            <div class="photo-image"><img src="10.jpg" alt="阿坝"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Mount Siguniang</h3><p>四川 · 四姑娘山</p></div>
+            <div class="photo-image"><img src="11.jpg" alt="四姑娘山"></div>
         </div>
 
-        <!-- 作品分类2 -->
-        <div style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin:120px 0 80px; letter-spacing:5px;">海有回音</div>
-        <div class="gallery">
-            <figure class="photo-card"><img src="12.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="13.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="14.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="15.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
+        <!-- 第二组分类 -->
+        <div class="section-title">海有回音</div>
+
+        <div class="photo-row">
+            <div class="photo-text"><h3>Hanoi</h3><p>越南 · 河内</p></div>
+            <div class="photo-image"><img src="12.jpg" alt="越南河内"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Hanoi</h3><p>越南 · 河内</p></div>
+            <div class="photo-image"><img src="13.jpg" alt="越南河内"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Hanoi</h3><p>越南 · 河内</p></div>
+            <div class="photo-image"><img src="14.jpg" alt="越南河内"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Hanoi</h3><p>越南 · 河内</p></div>
+            <div class="photo-image"><img src="15.jpg" alt="越南河内"></div>
         </div>
 
-        <!-- 作品分类3 -->
-        <div style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin:120px 0 80px; letter-spacing:5px;">流动</div>
-        <div class="gallery">
-            <figure class="photo-card"><img src="16.jpg" alt="Beijing"><figcaption class="photo-caption"><span class="location">Beijing, China</span></figcaption></figure>
-            <figure class="photo-card"><img src="17.jpg" alt="Qinhuangdao"><figcaption class="photo-caption"><span class="location">Qinhuangdao</span></figcaption></figure>
-            <figure class="photo-card"><img src="18.jpg" alt="Nanjing"><figcaption class="photo-caption"><span class="location">Xuanwu Lake, Nanjing</span></figcaption></figure>
-</div>
+        <!-- 第三组分类 -->
+        <div class="section-title">流动</div>
+
+        <div class="photo-row">
+            <div class="photo-text"><h3>Beijing</h3><p>北京</p></div>
+            <div class="photo-image"><img src="16.jpg" alt="北京"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Qinhuangdao</h3><p>河北 · 秦皇岛</p></div>
+            <div class="photo-image"><img src="17.jpg" alt="秦皇岛"></div>
+        </div>
+        <div class="photo-row">
+            <div class="photo-text"><h3>Xuanwu Lake</h3><p>江苏 · 南京玄武湖</p></div>
+            <div class="photo-image"><img src="18.jpg" alt="南京玄武湖"></div>
+        </div>
+
     </div>
 
 </body>
