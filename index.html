@@ -3,76 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yuki·Tang | Visual Journal</title>
-    <!-- 引入圆润的字体 Varela Round，以及中文宋体 -->
-    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+    <title>Yuki·Tang | Photography</title>
+    <!-- 引入极其优雅的衬线体 Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
-        body {
-            margin: 0; padding: 0; 
-            /* 从左至右：深蓝色到黑色的渐变 */
-            background: linear-gradient(to right, #0f1c2e 0%, #050505 100%);
-            background-attachment: fixed;
-            color: #e0e0e0;
+        body, html {
+            margin: 0; padding: 0; background-color: #050505; color: #fff;
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            scroll-behavior: smooth; /* 顺滑滚动 */
         }
 
-        header {
-            max-width: 1200px; margin: 0 auto; padding: 100px 40px 60px; text-align: left; /* 标题靠左 */
-        }
-        
-        h1 {
-            /* 圆润字体 */
-            font-family: 'Varela Round', "Helvetica Neue", sans-serif;
-            font-size: 5.5em; 
-            font-weight: 400;
-            letter-spacing: 1px; 
-            margin: 0; 
-            color: #ffffff; 
-        }
-        
-        /* 引言及下一行右对齐样式 */
-        .quote-block {
-            margin-top: 30px;
+        /* ================= 首屏全屏区域 ================= */
+        .hero-section {
+            position: relative;
+            height: 100vh; /* 占满整个屏幕高度 */
             width: 100%;
-            text-align: right; /* 整体文字靠右 */
-        }
-        .quote-text {
-            font-family: "Songti SC", "SimSun", "Times New Roman", serif; 
-            font-size: 1.2em; 
-            color: #a0a0a0; 
-            letter-spacing: 2px; 
-        }
-        .quote-author {
-            font-family: "Songti SC", "SimSun", "Times New Roman", serif; 
-            font-size: 1.2em; 
-            color: #a0a0a0; 
-            letter-spacing: 2px; 
-            margin-top: 8px; /* 放在下一行 */
-            display: block;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* 替换背景图：把 url() 里面的链接换成你上传的横图名字，比如 url('hero.jpg') */
+            background-image: url('https://images.unsplash.com/photo-1540206395-68808572332f?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
         }
 
-        .timeline-section {
-            max-width: 1200px; margin: 40px auto 120px; padding: 0 40px;
+        /* 暗色遮罩，让文字更清晰 */
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.45); /* 遮罩透明度，越大越黑 */
+            z-index: 1;
         }
-        
-        .date-title {
-            font-family: "Songti SC", "SimSun", "Times New Roman", serif; 
-            font-size: 2em; 
-            font-weight: 400; 
-            border-bottom: 1px solid #333; 
-            padding-bottom: 15px; 
-            margin-bottom: 60px; 
-            letter-spacing: 5px; 
-            color: #e0e0e0; 
+
+        /* 顶部导航栏 */
+        .navbar {
+            position: absolute;
+            top: 40px; left: 50px; right: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+        }
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            font-style: italic;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        .nav-links span {
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+        .nav-links span:hover { color: #fff; }
+        .btn-contact {
+            background-color: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-contact:hover { background: #fff; color: #000; }
+
+        /* 首屏居中文字 */
+        .hero-content {
+            position: relative;
+            z-index: 10;
             text-align: center;
+        }
+        .hero-content .subtitle {
+            font-size: 0.9em;
+            letter-spacing: 8px;
+            color: #ccc;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 7em; /* 巨大字体 */
+            font-weight: 400;
+            margin: 0;
+            letter-spacing: 2px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .hero-content .tags {
+            margin-top: 25px;
+            font-size: 0.9em;
+            letter-spacing: 4px;
+            color: #ddd;
+        }
+        .hero-content .desc {
+            margin-top: 15px;
+            font-size: 0.8em;
+            letter-spacing: 2px;
+            color: #aaa;
+        }
+
+        /* 鼠标滚动提示 */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7em;
+            letter-spacing: 3px;
+            color: #ccc;
+        }
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background-color: #ccc;
+            margin-top: 10px;
+            animation: scrollDown 2s infinite;
+        }
+        @keyframes scrollDown {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ================= 下半部分画廊区域 ================= */
+        .gallery-container {
+            background-color: #050505; /* 纯黑背景 */
+            padding: 100px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        .gallery-header p {
+            font-family: "Songti SC", "SimSun", serif;
+            font-size: 1.2em;
+            color: #888;
+            letter-spacing: 5px;
         }
 
         .gallery {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
-            gap: 80px 40px; /* 拉开上下左右的间距 */
+            gap: 80px 40px; 
             align-items: center;
         }
 
@@ -80,48 +167,34 @@
 
         .photo-card img {
             width: 100%; height: auto; object-fit: cover; display: block; 
-            filter: grayscale(20%) contrast(1.1); 
+            filter: grayscale(10%) contrast(1.1); 
             transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
             cursor: crosshair;
-            /* 浅灰色阴影 */
-            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.08); 
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.05); 
         }
 
         .photo-card img:hover { 
             filter: grayscale(0%) contrast(1); 
             transform: scale(1.02) translateY(-5px); 
-            /* 悬停时阴影稍微亮一点 */
             box-shadow: 0 20px 45px rgba(255, 255, 255, 0.15);
         }
 
-        /* --- 左右错位排版核心 --- */
-        /* 奇数图片（第1, 3, 5张...）靠左对齐 */
-        .photo-card:nth-child(odd) { 
-            align-self: flex-start; 
-            margin-right: 15%; 
-        }
-        /* 偶数图片（第2, 4, 6张...）靠右对齐，并往下掉一点产生错位感 */
-        .photo-card:nth-child(even) { 
-            align-self: flex-end; 
-            margin-left: 15%; 
-            margin-top: 60px; 
-        }
+        /* 左右错位排版 */
+        .photo-card:nth-child(odd) { align-self: flex-start; margin-right: 15%; }
+        .photo-card:nth-child(even) { align-self: flex-end; margin-left: 15%; margin-top: 60px; }
 
-        .photo-caption {
-            margin-top: 20px; text-align: center;
-        }
+        .photo-caption { margin-top: 20px; text-align: center; }
         .location { 
-            font-family: 'Varela Round', "Helvetica Neue", sans-serif;
-            font-size: 1.1em; font-weight: 400; color: #d4d4d4; letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em; color: #d4d4d4; letter-spacing: 1px;
         }
 
-        footer {
-            text-align: center; padding: 80px; color: #555; font-size: 0.9em; letter-spacing: 2px;
-        }
-
-        /* 手机端适配：取消左右错位，恢复整齐单列 */
+        /* 移动端适配 */
         @media (max-width: 768px) {
-            h1 { font-size: 3.5em; }
+            .hero-content h1 { font-size: 4em; }
+            .navbar { top: 20px; left: 20px; right: 20px; }
+            .nav-links { display: none; } /* 手机上隐藏中间导航 */
+            .gallery-container { padding: 60px 20px; }
             .gallery { grid-template-columns: 1fr; gap: 40px; }
             .photo-card:nth-child(odd) { margin-right: 0; }
             .photo-card:nth-child(even) { margin-left: 0; margin-top: 0; }
@@ -130,16 +203,42 @@
 </head>
 <body>
 
-    <header>
-        <h1>Yuki·Tang</h1>
-        <div class="quote-block">
-            <span class="quote-text">清晰不是摄影的本质</span>
-            <span class="quote-author">—— 森山大道</span>
+    <!-- 首屏全屏大图区域 -->
+    <div class="hero-section">
+        <!-- 顶部导航 -->
+        <div class="navbar">
+            <div class="nav-logo">Yuki·Tang</div>
+            <div class="nav-links">
+                <span>Home</span>
+                <span>Works</span>
+                <span>About</span>
+            </div>
+            <div class="btn-contact">预约拍摄</div>
         </div>
-    </header>
 
-    <div class="timeline-section">
-        <div class="date-title">风吹向更高的山</div>
+        <!-- 居中文字 -->
+        <div class="hero-content">
+            <div class="subtitle">VISUAL PHOTOGRAPHY</div>
+            <h1>Yuki·Tang</h1>
+            <div class="tags">人像 · 胶片 · 视频</div>
+            <div class="desc">用镜头记录你最好的样子</div>
+        </div>
+
+        <!-- 底部滚动提示 -->
+        <div class="scroll-indicator">
+            SCROLL
+            <div class="line"></div>
+        </div>
+    </div>
+
+    <!-- 下半部分画廊 -->
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <p>清晰不是摄影的本质 —— 森山大道</p>
+        </div>
+
+        <!-- 作品分类1 -->
+        <div class="date-title" style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin-bottom:60px; letter-spacing:5px;">风吹向更高的山</div>
         <div class="gallery">
             <figure class="photo-card"><img src="1.jpg" alt="Kula Kangri"><figcaption class="photo-caption"><span class="location">Kula Kangri, Tibet</span></figcaption></figure>
             <figure class="photo-card"><img src="2.jpg" alt="Potala Palace"><figcaption class="photo-caption"><span class="location">Potala Palace, Lhasa</span></figcaption></figure>
@@ -147,36 +246,25 @@
             <figure class="photo-card"><img src="4.jpg" alt="Mianning"><figcaption class="photo-caption"><span class="location">Mianning, Sichuan</span></figcaption></figure>
             <figure class="photo-card"><img src="5.jpg" alt="Litang"><figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption></figure>
             <figure class="photo-card"><img src="6.jpg" alt="Danba"><figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption></figure>
-            <figure class="photo-card"><img src="7.jpg" alt="Danba"><figcaption class="photo-caption"><span class="location">Mosika, Danba</span></figcaption></figure>
-            <figure class="photo-card"><img src="8.jpg" alt="Litang"><figcaption class="photo-caption"><span class="location">Litang, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="9.jpg" alt="Moshi Park"><figcaption class="photo-caption"><span class="location">Moshi Park, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="10.jpg" alt="Aba"><figcaption class="photo-caption"><span class="location">Aba, Sichuan</span></figcaption></figure>
-            <figure class="photo-card"><img src="11.jpg" alt="Siguniang"><figcaption class="photo-caption"><span class="location">Mount Siguniang</span></figcaption></figure>
         </div>
-    </div>
 
-    <div class="timeline-section">
-        <div class="date-title">海是有回音的</div>
+        <!-- 作品分类2 -->
+        <div class="date-title" style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin:100px 0 60px; letter-spacing:5px;">海是有回音的</div>
         <div class="gallery">
-            <figure class="photo-card"><img src="12.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="13.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="14.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
-            <figure class="photo-card"><img src="15.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
+            <figure class="photo-card"><img src="7.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
+            <figure class="photo-card"><img src="8.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
+            <figure class="photo-card"><img src="9.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
+            <figure class="photo-card"><img src="10.jpg" alt="Hanoi"><figcaption class="photo-caption"><span class="location">Hanoi, Vietnam</span></figcaption></figure>
         </div>
-    </div>
 
-    <div class="timeline-section">
-        <div class="date-title">爱情是流动的</div>
+        <!-- 作品分类3 -->
+        <div class="date-title" style="font-family:'Songti SC', serif; text-align:center; font-size:1.8em; margin:100px 0 60px; letter-spacing:5px;">流动的</div>
         <div class="gallery">
-            <figure class="photo-card"><img src="16.jpg" alt="Beijing"><figcaption class="photo-caption"><span class="location">Beijing, China</span></figcaption></figure>
-            <figure class="photo-card"><img src="17.jpg" alt="Qinhuangdao"><figcaption class="photo-caption"><span class="location">Qinhuangdao</span></figcaption></figure>
-            <figure class="photo-card"><img src="18.jpg" alt="Nanjing"><figcaption class="photo-caption"><span class="location">Xuanwu Lake, Nanjing</span></figcaption></figure>
+            <figure class="photo-card"><img src="11.jpg" alt="Beijing"><figcaption class="photo-caption"><span class="location">Beijing, China</span></figcaption></figure>
+            <figure class="photo-card"><img src="12.jpg" alt="Qinhuangdao"><figcaption class="photo-caption"><span class="location">Qinhuangdao</span></figcaption></figure>
+            <figure class="photo-card"><img src="13.jpg" alt="Nanjing"><figcaption class="photo-caption"><span class="location">Xuanwu Lake, Nanjing</span></figcaption></figure>
         </div>
     </div>
-
-    <footer>
-        &copy; 2024 Yuki·Tang. ARCHIVE.
-    </footer>
 
 </body>
 </html>
